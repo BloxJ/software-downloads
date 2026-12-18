@@ -1,0 +1,15 @@
+name: Verify public download links
+on:
+  push:
+    paths: ['.github/workflows/check-downloads.yml']
+permissions: {}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch anonymously and verify SHA-256
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 'https://media.githubusercontent.com/media/BloxJ/software-downloads/main/BloxSearch/4.3.0/BloxSearch-Setup-4.3.0.exe' | sha256sum -c <(echo '97d23a70c665dafa0765f56f4432fb7b351e1d2399c89823c66238085c3dfc3c  -')
+          curl -fsSL --retry 3 'https://media.githubusercontent.com/media/BloxJ/software-downloads/main/BloxSearch/4.3.0/BloxSearch-Server-Setup-4.3.0.exe' | sha256sum -c <(echo 'f3701913cd2a83e40836a7039c7cc1917dd8ee231e458d046de0db2b25d67fb0  -')
+          curl -fsSL --retry 3 'https://raw.githubusercontent.com/BloxJ/software-downloads/main/BloxSearch/4.3.0/BloxSearch-4.3.0.dmg' | sha256sum -c <(echo '7b9d4705766d61e6ee3464a8f34742d0baad955f3f96fdda1886ab8319392e5c  -')
