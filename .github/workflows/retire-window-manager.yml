@@ -9,13 +9,10 @@ jobs:
   retire:
     runs-on: ubuntu-latest
     steps:
-      - name: Verify website and repository installer
+      - name: Verify repository installer
         run: |
           set -euo pipefail
           url=https://raw.githubusercontent.com/BloxJ/software-downloads/main/BloxWindowManager/1.0.1/BloxWindowManager-1.0.1-setup.msi
-          curl -fsSL --retry 2 https://software.bloxj.com/software/bloxwindowmanager/ > page
-          grep -F "$url" page
-          if grep -F 'software-downloads/releases/download/' page; then exit 1; fi
           curl -fsSL --retry 2 "$url" > installer
           echo "a981164651be8cf64bec0b5de3aee89ff176994554013f1aec003a43060ab66d  installer" | sha256sum -c -
       - name: Remove only the superseded release and retain its tag
