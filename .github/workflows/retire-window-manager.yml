@@ -1,0 +1,32 @@
+name: Retire old BloxWindowManager release
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/retire-window-manager.yml']
+permissions:
+  contents: write
+jobs:
+  retire:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify website and repository installer
+        run: |
+          set -euo pipefail
+          url=https://raw.githubusercontent.com/BloxJ/software-downloads/main/BloxWindowManager/1.0.1/BloxWindowManager-1.0.1-setup.msi
+          curl -fsSL --retry 2 https://software.bloxj.com/software/bloxwindowmanager/ > page
+          grep -F "$url" page
+          if grep -F 'software-downloads/releases/download/' page; then exit 1; fi
+          curl -fsSL --retry 2 "$url" > installer
+          echo "a981164651be8cf64bec0b5de3aee89ff176994554013f1aec003a43060ab66d  installer" | sha256sum -c -
+      - name: Remove only the superseded release and retain its tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo=BloxJ/software-downloads
+          tag=bloxwindowmanager-v1.0.1
+          gh release view "$tag" -R "$repo" --json tagName,assets --jq '{tagName,assets:[.assets[].name]}'
+          gh release delete "$tag" -R "$repo" --yes
+          gh api "repos/$repo/releases" --paginate --jq '.[].tag_name' > tags
+          if grep -Fx "$tag" tags; then exit 1; fi
+          echo 'Verified release removed'
