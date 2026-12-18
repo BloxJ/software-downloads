@@ -1,0 +1,2 @@
+BloxSearch-Setup-4.3.0.exe filter=lfs diff=lfs merge=lfs -text
+BloxSearch-Server-Setup-4.3.0.exe filter=lfs diff=lfs merge=lfs -text
