@@ -1,0 +1,1 @@
+a981164651be8cf64bec0b5de3aee89ff176994554013f1aec003a43060ab66d  BloxWindowManager-1.0.1-setup.msi
